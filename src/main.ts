@@ -64,6 +64,7 @@ function render(first?: Parameters<typeof mountChapter1>[2], second?: Parameters
           .join(" · ")}
       </div>
       <div>${t("第二章使用 36,000 次独立验证试验。原始 196,000 次试验归档见统计仓库。","Chapter 2 uses 36,000 independent validation trials. The statistical repository archives the original 196,000 trials.")} <a href="https://github.com/surnamemei/signal-detective">GitHub ↗</a></div>
+      <div><a href="https://surnamemei.github.io/groundinglab/series/?lang=${t("zh","en")}">Reliability at the Limits ↗</a> · <a href="https://surnamemei.github.io/groundinglab/?lang=${t("zh","en")}#reg1/qwen/all/1/0">GroundingLab ↗</a></div>
     </footer>
   </div>
 `;

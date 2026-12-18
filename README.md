@@ -2,6 +2,8 @@
 
 [Open in English](https://surnamemei.github.io/signal-detective/?lang=en) · [中文演示](https://surnamemei.github.io/signal-detective/?lang=zh)
 
+[Reliability at the Limits](https://surnamemei.github.io/groundinglab/series/) · [系列导航](https://surnamemei.github.io/groundinglab/series/?lang=zh) · [GroundingLab](https://surnamemei.github.io/groundinglab/?lang=en#reg1/qwen/all/1/0)
+
 Interactive V1.3 lab for *Signals, Computed* demonstrating deterministic branch exchange in deficient-order spectral fits (Chapter 1) and selective abstention across noise regimes (Chapter 2).
 
 **Take the 30-second tour** from the header. Six scenes replay the exported data. Pause or use the arrow keys to step through them. Escape returns to your settings. The last scene asks whether the two rules differ across trials. Abstention is a separate decision on a single trial.
