@@ -18,7 +18,7 @@ with sync_playwright() as pw:
     for width in (1440, 390, 320):
         page = browser.new_page(viewport={"width": width, "height": 900})
         errors = []
-        page.on("pageerror", errors.append)
+        page.on("pageerror", lambda error: errors.append(error))
         page.set_default_timeout(6000)
         page.goto(url)
         for z in page.locator("[data-z]").all():
