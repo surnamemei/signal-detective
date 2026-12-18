@@ -1,12 +1,14 @@
 # Signal Detective — When should you trust a signal?
 
-[Open the interactive lab (中文)](https://surnamemei.github.io/signal-detective/)
+[Open in English](https://surnamemei.github.io/signal-detective/?lang=en) · [中文演示](https://surnamemei.github.io/signal-detective/?lang=zh)
 
-Interactive V1.1 lab for *Signals, Computed* demonstrating deterministic branch exchange in deficient-order spectral fits (Chapter 1) and selective abstention across noise regimes (Chapter 2).
+Interactive V1.2 lab for *Signals, Computed* demonstrating deterministic branch exchange in deficient-order spectral fits (Chapter 1) and selective abstention across noise regimes (Chapter 2).
 
-**Try it in 30 seconds.** In Chapter 1 click 扫过交叉点 to see a two-component fit switch branches while all three frequencies stay fixed. In Chapter 2 select weak noise (ν = 0.005) and move from a 2% to a 5% error budget. Watch how the paired interval changes the conclusion.
+**Try it in 30 seconds.** In Chapter 1 click **Play crossing** to see a two-component fit switch branches while all three frequencies stay fixed. In Chapter 2 select weak noise (ν = 0.005) and move from a 2% to a 5% error budget. Watch how the paired interval changes the conclusion.
 
 The lab replays precomputed samples under a controlled signal model. The local plot spaces knots equally and compresses vertical magnitudes. Its slopes have no quantitative meaning.
+
+The lab follows the browser language until you choose a language. Switching pauses playback and keeps both experiments at their current settings. A link with `?lang=zh` or `?lang=en` takes priority over the saved preference.
 
 ## Quickstart (Frontend)
 ```bash

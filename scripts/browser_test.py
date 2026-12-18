@@ -3,6 +3,7 @@ import http.server
 import sys
 import threading
 from functools import partial
+from itertools import product
 from playwright.sync_api import sync_playwright
 
 if len(sys.argv) > 1:
@@ -15,15 +16,17 @@ else:
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(channel="chrome")
-    for width in (1440, 390, 320):
-        page = browser.new_page(viewport={"width": width, "height": 900})
+    for width, lang in product((1440, 390, 320), ("zh", "en")):
+        page = browser.new_page(locale=lang, viewport={"width": width, "height": 900})
         errors = []
         page.on("pageerror", lambda error: errors.append(error))
-        page.set_default_timeout(6000)
+        page.set_default_timeout(15000)
         page.goto(url)
+        assert page.locator("html").get_attribute("lang").startswith(lang)
+        labels = ("分支 A", "等代价", "分支 B") if lang == "zh" else ("branch A", "tie", "branch B")
         for z in page.locator("[data-z]").all():
             z.click()
-            for key, expected in (("pre", "分支 A"), ("at", "等代价"), ("post", "分支 B")):
+            for key, expected in zip(("pre", "at", "post"), labels):
                 page.click("#btn-" + key)
                 assert expected in page.inner_text("#ch1 .badge")
         assert page.locator("[data-z]").count() == 3
@@ -33,13 +36,30 @@ with sync_playwright() as pw:
         assert not page.is_visible("dialog")
         page.click('[data-group="nu=0.005"]')
         page.click('[data-budget="0.05"]')
-        assert "差异尚不明确" in page.inner_text("#regime-callout")
+        assert ("差异尚不明确" if lang == "zh" else "Inconclusive") in page.inner_text("#regime-callout")
+        page.check("#toggle-l")
         page.click("#view-cells")
+        page.click('[data-rule="C"]')
+        page.click('[data-nu="0.005"]')
         cell = page.locator("button.cell-btn").last
         cell.press("Enter")
         assert cell.get_attribute("aria-pressed") == "true"
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        key = cell.get_attribute("data-cell")
+        position = page.input_value("#lam-slider")
+        page.click("#locale")
+        assert not page.locator("html").get_attribute("lang").startswith(lang)
+        assert page.input_value("#lam-slider") == position
+        assert page.locator(".cell-btn.selected").get_attribute("data-cell") == key
+        assert page.locator("[data-rule].active").get_attribute("data-rule") == "C"
+        assert page.locator("[data-nu].active").get_attribute("data-nu") == "0.005"
+        page.click("#view-matched")
+        assert page.is_checked("#toggle-l")
+        assert ("Inconclusive" if lang == "zh" else "差异尚不明确") in page.inner_text("#regime-callout")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        page.goto(url)
+        assert not page.locator("html").get_attribute("lang").startswith(lang)
         assert not errors, errors
-        print("PASS", width)
+        print("PASS", width, lang)
         page.close()
     browser.close()

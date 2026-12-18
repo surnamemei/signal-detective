@@ -1,3 +1,4 @@
+import { t } from "../locale";
 import { evalBranchFit, evalTruePairSignal } from "../math";
 import type { BranchScenario, BranchSweepData, SweepKnot } from "../types";
 
@@ -8,13 +9,13 @@ function formatLambdaDynamic(k: SweepKnot, lamC: number): { lamText: string; off
   const decimals = absDiff < 1e-4 ? 10 : absDiff < 1e-2 ? 8 : 6;
   const lamText = `λ = ${k.lambda.toFixed(decimals)}`;
   if (k.atCrossing) {
-    return { lamText, offsetText: "λ − λ_c = 0（精确等代价）" };
+    return { lamText, offsetText: t("λ − λ_c = 0（精确等代价）", "λ − λ_c = 0 (exact tie)") };
   }
   const relPct = (diff / lamC) * 100;
   const offsetText =
     Math.abs(relPct) < 0.05
       ? `λ − λ_c = ${diff >= 0 ? "+" : ""}${diff.toExponential(2)}`
-      : `相对 λ_c: ${relPct >= 0 ? "+" : ""}${relPct.toFixed(2)}%`;
+      : `${t("相对 λ_c", "Relative to λ_c")}: ${relPct >= 0 ? "+" : ""}${relPct.toFixed(2)}%`;
   return { lamText, offsetText };
 }
 
@@ -22,42 +23,42 @@ function signedPow(v: number, p = 0.28): number {
   return Math.sign(v) * Math.pow(Math.abs(v), p);
 }
 
-export function mountChapter1(container: HTMLElement, data: BranchSweepData): void {
+export function mountChapter1(container: HTMLElement, data: BranchSweepData, state?: { z: number; index: number }) {
   const sampleTimes = data.model.sampleTimes;
   const bRemote = data.model.b;
 
   container.innerHTML = `
     <div class="chapter-header">
       <div>
-        <div class="chapter-tag">Chapter 1 · Deterministic Exchange</div>
-        <h2>消失的第三个频率</h2>
+        <div class="chapter-tag">${t("实验 01 · 分支切换", "Chapter 1 · Deterministic Exchange")}</div>
+        <h2>${t("消失的第三个频率", "The missing third frequency")}</h2>
         <p class="lead">
-          真实信号由三个固定频率分量组成：近邻正双频 <span class="mono">(−z, +1)</span>、<span class="mono">(+z, +1)</span> 与远端反相弱分量 <span class="mono">(b=10, −λ·2z²)</span>。拟合模型只允许使用 2 个分量，观察随着 <span class="mono">λ</span> 穿过临界点 <span class="mono">λ_c</span>，最优拟合分支如何从 A 跳变到 B。
+          ${t(`真实信号由三个固定频率分量组成：近邻正双频 <span class="mono">(−z, +1)</span>、<span class="mono">(+z, +1)</span> 与远端反相弱分量 <span class="mono">(b=10, −λ·2z²)</span>。拟合模型只允许使用 2 个分量，观察随着 <span class="mono">λ</span> 穿过临界点 <span class="mono">λ_c</span>，最优拟合分支如何从 A 跳变到 B。`, `The signal contains a close pair (−z, +1), (+z, +1) and a weak, opposite-phase tone (10, −λ·2z²). Fit just two tones and move λ across λ_c. The preferred fit jumps from A to B.`)}
         </p>
       </div>
-      <div id="ch1-winner-badge" class="badge A">当前选择：分支 A</div>
+      <div id="ch1-winner-badge" class="badge A">${t("当前选择：分支", "Selected branch")} A</div>
     </div>
 
     <div class="controls-bar">
       <div class="controls-row">
-        <div class="btn-group" role="group" aria-label="半间距 z 选择">
-          <span class="group-label">半间距 z</span>
+        <div class="btn-group" role="group" aria-label="${t("半间距 z 选择", "Select half-spacing z")}">
+          <span class="group-label">${t("半间距 z", "Half-spacing z")}</span>
           ${data.scenarios
             .map((s) => `<button type="button" class="pill${s.z === 0.3 ? " active" : ""}" data-z="${s.z}">z = ${s.z.toFixed(s.z === 0.075 ? 3 : 2)}</button>`)
             .join("")}
         </div>
-        <div class="btn-group" role="group" aria-label="交叉点快捷跳转与演示">
-          <button type="button" class="pill preset-a" id="btn-far-a">明显选 A</button>
-          <button type="button" class="pill preset-a" id="btn-pre">交叉前</button>
-          <button type="button" class="pill preset-tie" id="btn-at">等代价 (λ_c)</button>
-          <button type="button" class="pill preset-b" id="btn-post">交叉后</button>
-          <button type="button" class="pill preset-b" id="btn-far-b">明显选 B</button>
-          <button type="button" class="pill play-btn" id="btn-play" aria-pressed="false">▶ 扫过交叉点</button>
+        <div class="btn-group" role="group" aria-label="${t("交叉点快捷跳转与演示", "Crossing presets and playback")}">
+          <button type="button" class="pill preset-a" id="btn-far-a">${t("明显选 A", "Favor A")}</button>
+          <button type="button" class="pill preset-a" id="btn-pre">${t("交叉前", "Before")}</button>
+          <button type="button" class="pill preset-tie" id="btn-at">${t("等代价 (λ_c)", "Tie (λ_c)")}</button>
+          <button type="button" class="pill preset-b" id="btn-post">${t("交叉后", "After")}</button>
+          <button type="button" class="pill preset-b" id="btn-far-b">${t("明显选 B", "Favor B")}</button>
+          <button type="button" class="pill play-btn" id="btn-play" aria-pressed="false">${t("▶ 扫过交叉点", "▶ Play crossing")}</button>
         </div>
       </div>
       <div class="slider-wrap">
-        <label for="lam-slider" style="font-size:13px;font-weight:700;white-space:nowrap;">远端缩放 λ</label>
-        <input id="lam-slider" type="range" min="0" max="30" step="1" value="8" aria-label="远端幅度缩放参数 lambda" />
+        <label for="lam-slider" style="font-size:13px;font-weight:700;white-space:nowrap;">${t("远端缩放 λ", "Remote scale λ")}</label>
+        <input id="lam-slider" type="range" min="0" max="30" step="1" value="8" aria-label="${t("远端幅度缩放参数 lambda", "Remote amplitude scale lambda")}" />
         <div class="lam-readout-box">
           <span id="lam-readout"></span>
           <span id="lam-offset" class="lam-offset"></span>
@@ -68,28 +69,28 @@ export function mountChapter1(container: HTMLElement, data: BranchSweepData): vo
     <div class="grid-2" style="margin-bottom:14px;">
       <div class="panel">
         <div class="panel-title">
-          <span>全局代价曲线 J_A(λ) 与 J_B(λ)</span>
-          <span class="panel-sub">21 点未缩放 RSS</span>
+          <span>${t("全局代价曲线 J_A(λ) 与 J_B(λ)", "Fit costs J_A(λ) and J_B(λ)")}</span>
+          <span class="panel-sub">${t("21 点未缩放 RSS", "Unscaled RSS · 21 samples")}</span>
         </div>
-        <svg id="svg-cost" class="chart" viewBox="0 0 460 205" role="img" aria-label="全局 A/B 代价曲线与交叉点"></svg>
+        <svg id="svg-cost" class="chart" viewBox="0 0 460 205" role="img" aria-label="${t("全局 A/B 代价曲线与交叉点", "Fit costs and crossing")}"></svg>
         <div class="legend">
-          <span class="legend-item"><span class="swatch" style="background:var(--branch-a)"></span>分支 A [-8, -1]</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--branch-b)"></span>分支 B [10, 15]</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--branch-a)"></span>${t("分支 A [-8, -1]", "Branch A [-8, -1]")}</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--branch-b)"></span>${t("分支 B [10, 15]", "Branch B [10, 15]")}</span>
           <span class="legend-item"><span class="swatch" style="background:var(--tie)"></span>λ_c</span>
         </div>
       </div>
 
       <div class="panel">
         <div class="panel-title">
-          <span>交叉区局部放大：ΔJ = J_A − J_B</span>
+          <span>${t("交叉区局部放大：ΔJ = J_A − J_B", "Near the crossing · ΔJ = J_A − J_B")}</span>
           <span id="delta-j-readout" class="mono panel-sub"></span>
         </div>
-        <svg id="svg-delta" class="chart" viewBox="0 0 460 205" role="img" aria-label="交叉点附近 ΔJ 符号翻转放大图"></svg>
-        <p class="axis-note">横轴按采样点等距排列，λ 间隔不等。纵轴保留正负号并压缩幅度。请关注 ΔJ 在哪里变号，勿据此读斜率。两侧校验点距 λ_c 各 ε ≈ 3.299 × 10⁻⁸。</p>
+        <svg id="svg-delta" class="chart" viewBox="0 0 460 205" role="img" aria-label="${t("交叉点附近 ΔJ 符号翻转放大图", "Sign change near the crossing")}"></svg>
+        <p class="axis-note">${t("横轴按采样点等距排列，λ 间隔不等。纵轴保留正负号并压缩幅度。请关注 ΔJ 在哪里变号，勿据此读斜率。两侧校验点距 λ_c 各 ε ≈ 3.299 × 10⁻⁸。", "Samples are equally spaced here even though λ steps vary. Vertical compression preserves sign. Read the sign change only. The nearest samples lie ε ≈ 3.299 × 10⁻⁸ either side of λ_c.")}</p>
         <div class="legend">
-          <span class="legend-item"><span class="swatch" style="background:var(--branch-a)"></span>ΔJ &lt; 0（选 A）</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--tie)"></span>ΔJ = 0（等代价）</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--branch-b)"></span>ΔJ &gt; 0（选 B）</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--branch-a)"></span>ΔJ &lt; 0${t("（选 A）", " (A)")}</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--tie)"></span>ΔJ = 0${t("（等代价）", " (tie)")}</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--branch-b)"></span>ΔJ &gt; 0${t("（选 B）", " (B)")}</span>
         </div>
       </div>
     </div>
@@ -97,27 +98,27 @@ export function mountChapter1(container: HTMLElement, data: BranchSweepData): vo
     <div class="grid-2">
       <div class="panel">
         <div class="panel-title">
-          <span>21 点生成波形与 A/B 候选重建</span>
+          <span>${t("21 点生成波形与 A/B 候选重建", "Signal and both reconstructions")}</span>
           <span class="panel-sub mono">s_j = j/21</span>
         </div>
-        <svg id="svg-wave" class="chart" viewBox="0 0 460 245" role="img" aria-label="21点采样与双分支重建波形"></svg>
+        <svg id="svg-wave" class="chart" viewBox="0 0 460 245" role="img" aria-label="${t("21点采样与双分支重建波形", "21 samples and fitted waveforms")}"></svg>
         <div class="legend">
-          <span class="legend-item"><span class="swatch" style="background:var(--true-sig)"></span>真实三分量 (21点)</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--branch-a)"></span>分支 A 拟合</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--branch-b)"></span>分支 B 拟合</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--true-sig)"></span>${t("真实三分量 (21点)", "Three tones (21 samples)")}</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--branch-a)"></span>${t("分支 A 拟合", "Fit A")}</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--branch-b)"></span>${t("分支 B 拟合", "Fit B")}</span>
         </div>
       </div>
 
       <div class="panel">
         <div class="panel-title">
-          <span>频率节点对比（真实频率固定，拟合跳变）</span>
-          <span class="panel-sub">主轴 [-9, 16] + 放大框</span>
+          <span>${t("频率节点对比（真实频率固定，拟合跳变）", "Fixed frequencies and shifting fits")}</span>
+          <span class="panel-sub">${t("主轴 [-9, 16] + 放大框", "Full range and detail")}</span>
         </div>
-        <svg id="svg-nodes" class="chart" viewBox="0 0 460 245" role="img" aria-label="真实频率与A/B拟合节点双尺度对比"></svg>
+        <svg id="svg-nodes" class="chart" viewBox="0 0 460 245" role="img" aria-label="${t("真实频率与A/B拟合节点双尺度对比", "True and fitted frequency locations")}"></svg>
         <div class="legend">
-          <span class="legend-item"><span class="swatch" style="background:var(--true-sig)"></span>真实频率 (−z, +z, b=10)</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--branch-a)"></span>A 拟合节点</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--branch-b)"></span>B 拟合节点</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--true-sig)"></span>${t("真实频率 (−z, +z, b=10)", "True (−z, +z, b=10)")}</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--branch-a)"></span>${t("A 拟合节点", "Fit A")}</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--branch-b)"></span>${t("B 拟合节点", "Fit B")}</span>
         </div>
       </div>
     </div>
@@ -125,7 +126,7 @@ export function mountChapter1(container: HTMLElement, data: BranchSweepData): vo
     <div class="metric-strip" id="ch1-metrics"></div>
 
     <details class="method-box">
-      <summary>模型假设与高精度数值详情（λ_c / λ_L / 单位说明）</summary>
+      <summary>${t("模型假设与高精度数值详情（λ_c / λ_L / 单位说明）", "Model assumptions and high-precision values")}</summary>
       <div id="ch1-method-detail" style="margin-top:8px;"></div>
     </details>
   `;
@@ -165,7 +166,7 @@ export function mountChapter1(container: HTMLElement, data: BranchSweepData): vo
     }
     btnPlay.classList.remove("playing");
     btnPlay.setAttribute("aria-pressed", "false");
-    btnPlay.textContent = "▶ 扫过交叉点";
+    btnPlay.textContent = t("▶ 扫过交叉点", "▶ Play crossing");
   }
 
   function renderCost(sc: BranchScenario, activeK: SweepKnot): void {
@@ -227,9 +228,9 @@ export function mountChapter1(container: HTMLElement, data: BranchSweepData): vo
 
     const activeNote =
       activeIdx < winStart
-        ? `<text x="${padL + 6}" y="${H - padB - 6}" font-size="11.5" fill="#2563eb" font-weight="700">← 当前节点在放大窗口左侧（选 A）</text>`
+        ? `<text x="${padL + 6}" y="${padT + 16}" font-size="11.5" fill="#2563eb" font-weight="700">← ${t("当前节点在放大窗口左侧", "Outside view to the left")}${t("（选 A）", " (A)")}</text>`
         : activeIdx > winEnd
-          ? `<text x="${W - padR - 6}" y="${padT + 14}" font-size="11.5" fill="#d97706" font-weight="700" text-anchor="end">当前节点在放大窗口右侧（选 B）→</text>`
+          ? `<text x="${W - padR - 6}" y="${H - padB - 8}" font-size="11.5" fill="#d97706" font-weight="700" text-anchor="end">${t("当前节点在放大窗口右侧", "Outside view to the right")}${t("（选 B）", " (B)")}→</text>`
           : "";
 
     svgDelta.innerHTML = `
@@ -287,15 +288,15 @@ export function mountChapter1(container: HTMLElement, data: BranchSweepData): vo
     const yTrue1 = 48, yFit1 = 88, yTrue2 = 176, yFit2 = 212;
 
     svgNodes.innerHTML = `
-      <text x="${padL}" y="18" font-size="12" font-weight="700" fill="#475569">全局轴 u ∈ [−9, 16]（远端分量与外侧拟合节点）</text>
+      <text x="${padL}" y="18" font-size="12" font-weight="700" fill="#475569">${t("全局轴 u ∈ [−9, 16]（远端分量与外侧拟合节点）", "Full range u ∈ [−9, 16] · Outer nodes")}</text>
       <rect x="${xFull(-8).toFixed(1)}" y="28" width="${(xFull(-1) - xFull(-8)).toFixed(1)}" height="76" fill="#eff6ff" rx="4" />
       <rect x="${xFull(10).toFixed(1)}" y="28" width="${(xFull(15) - xFull(10)).toFixed(1)}" height="76" fill="#fffbeb" rx="4" />
       <text x="${((xFull(-8) + xFull(-1)) / 2).toFixed(1)}" y="41" font-size="11" fill="#2563eb" text-anchor="middle">A [-8,-1]</text>
       <text x="${((xFull(10) + xFull(15)) / 2).toFixed(1)}" y="41" font-size="11" fill="#d97706" text-anchor="middle">B [10,15]</text>
       <line x1="${padL}" y1="${yTrue1}" x2="${W - padR}" y2="${yTrue1}" stroke="#cbd5e1" />
       <line x1="${padL}" y1="${yFit1}" x2="${W - padR}" y2="${yFit1}" stroke="#cbd5e1" />
-      <text x="4" y="${yTrue1 + 4}" font-size="11.5" fill="#0f172a" font-weight="700">真实</text>
-      <text x="4" y="${yFit1 + 4}" font-size="11.5" fill="#475569" font-weight="700">拟合</text>
+      <text x="4" y="${yTrue1 + 4}" font-size="11.5" fill="#0f172a" font-weight="700">${t("真实", "True")}</text>
+      <text x="4" y="${yFit1 + 4}" font-size="11.5" fill="#475569" font-weight="700">${t("拟合", "Fit")}</text>
       <circle cx="${xFull(-currentZ).toFixed(1)}" cy="${yTrue1}" r="4.2" fill="#0f172a" />
       <circle cx="${xFull(currentZ).toFixed(1)}" cy="${yTrue1}" r="4.2" fill="#0f172a" />
       <circle cx="${xFull(10).toFixed(1)}" cy="${yTrue1}" r="5.2" fill="#0f172a" />
@@ -306,18 +307,18 @@ export function mountChapter1(container: HTMLElement, data: BranchSweepData): vo
       <text x="${xFull(k.B.u[1]).toFixed(1)}" y="${yFit1 + 17}" font-size="11.5" fill="#d97706" text-anchor="middle" font-weight="700">B: ${k.B.u[1].toFixed(2)}</text>
 
       <line x1="${padL}" y1="126" x2="${W - padR}" y2="126" stroke="#e2e8f0" stroke-dasharray="3 3" />
-      <text x="${padL}" y="146" font-size="12" font-weight="700" fill="#475569">中心放大 u ∈ [−${zoomSpan.toFixed(2)}, +${zoomSpan.toFixed(2)}]（近邻双频固定）</text>
+      <text x="${padL}" y="146" font-size="12" font-weight="700" fill="#475569">${t("中心放大", "Detail")} u ∈ [−${zoomSpan.toFixed(2)}, +${zoomSpan.toFixed(2)}]${t("（近邻双频固定）", " · Fixed pair")}</text>
       <line x1="${padL}" y1="${yTrue2}" x2="${W - padR}" y2="${yTrue2}" stroke="#cbd5e1" />
       <line x1="${padL}" y1="${yFit2}" x2="${W - padR}" y2="${yFit2}" stroke="#cbd5e1" />
-      <text x="4" y="${yTrue2 + 4}" font-size="11.5" fill="#0f172a" font-weight="700">真实</text>
-      <text x="4" y="${yFit2 + 4}" font-size="11.5" fill="#475569" font-weight="700">拟合</text>
+      <text x="4" y="${yTrue2 + 4}" font-size="11.5" fill="#0f172a" font-weight="700">${t("真实", "True")}</text>
+      <text x="4" y="${yFit2 + 4}" font-size="11.5" fill="#475569" font-weight="700">${t("拟合", "Fit")}</text>
       <circle cx="${xZoom(-currentZ).toFixed(1)}" cy="${yTrue2}" r="5.5" fill="#0f172a" />
       <text x="${xZoom(-currentZ).toFixed(1)}" y="${yTrue2 - 10}" font-size="11.5" fill="#0f172a" text-anchor="middle">−${currentZ}</text>
       <circle cx="${xZoom(currentZ).toFixed(1)}" cy="${yTrue2}" r="5.5" fill="#0f172a" />
       <text x="${xZoom(currentZ).toFixed(1)}" y="${yTrue2 - 10}" font-size="11.5" fill="#0f172a" text-anchor="middle">+${currentZ}</text>
       <circle cx="${xZoom(k.A.u[0]).toFixed(1)}" cy="${yFit2}" r="${k.winner === "A" ? 6.2 : 4.2}" fill="#2563eb" opacity="${k.winner === "B" ? 0.35 : 1}" />
       <circle cx="${xZoom(k.B.u[0]).toFixed(1)}" cy="${yFit2}" r="${k.winner === "B" ? 6.2 : 4.2}" fill="#d97706" opacity="${k.winner === "A" ? 0.35 : 1}" />
-      <text x="${padL}" y="238" font-size="11.5" fill="#64748b">A 内侧: ${k.A.u[0].toFixed(4)} · B 内侧: ${k.B.u[0].toFixed(4)}</text>
+      <text x="${padL}" y="238" font-size="11.5" fill="#64748b">A ${t("内侧", "inner")}: ${k.A.u[0].toFixed(4)} · B ${t("内侧", "inner")}: ${k.B.u[0].toFixed(4)}</text>
     `;
   }
 
@@ -328,7 +329,7 @@ export function mountChapter1(container: HTMLElement, data: BranchSweepData): vo
     const { lamText, offsetText } = formatLambdaDynamic(k, lamC);
 
     badge.className = `badge ${k.winner}`;
-    badge.textContent = k.winner === "tie" ? "当前位置：精确等代价点 (λ_c)" : `当前选择：分支 ${k.winner}`;
+    badge.textContent = k.winner === "tie" ? t("精确等代价点 (λ_c)", "Exact tie (λ_c)") : `${t("当前选择：分支", "Selected branch")} ${k.winner}`;
     lamReadout.textContent = lamText;
     lamOffset.textContent = offsetText;
     deltaReadout.textContent = k.atCrossing ? "ΔJ = 0" : `ΔJ = ${k.deltaRss >= 0 ? "+" : ""}${k.deltaRss.toExponential(3)}`;
@@ -346,10 +347,10 @@ export function mountChapter1(container: HTMLElement, data: BranchSweepData): vo
     renderNodes(k);
 
     const metrics = [
-      { label: "分支 A 代价 J_A", val: k.A.rss.toExponential(4) },
-      { label: "分支 B 代价 J_B", val: k.B.rss.toExponential(4) },
-      { label: "A 外侧拟合节点 u_A2", val: k.A.u[1].toFixed(4) },
-      { label: "B 外侧拟合节点 u_B2", val: k.B.u[1].toFixed(4) },
+      { label: t("分支 A 代价 J_A", "Branch A cost J_A"), val: k.A.rss.toExponential(4) },
+      { label: t("分支 B 代价 J_B", "Branch B cost J_B"), val: k.B.rss.toExponential(4) },
+      { label: t("A 外侧拟合节点 u_A2", "Outer node A · u_A2"), val: k.A.u[1].toFixed(4) },
+      { label: t("B 外侧拟合节点 u_B2", "Outer node B · u_B2"), val: k.B.u[1].toFixed(4) },
       { label: "ΔJ = J_A − J_B", val: k.atCrossing ? "0" : k.deltaRss.toExponential(3) }
     ];
     metricsEl.innerHTML = metrics
@@ -359,9 +360,9 @@ export function mountChapter1(container: HTMLElement, data: BranchSweepData): vo
     const scaleA2 = (2 * currentZ * currentZ) ** 2;
     const scaledDelta = k.deltaRss / scaleA2;
     methodEl.innerHTML = `
-      <div>当前场景：<span class="mono">pair, z = ${currentZ}</span> · 真实分量：<span class="mono">(−${currentZ}, 1), (+${currentZ}, 1), (10, −λ·${(2 * currentZ * currentZ).toFixed(4)})</span></div>
-      <div style="margin-top:4px;">高精度交叉点 <span class="mono">λ_c = ${sc.lambdaC.slice(0, 22)}…</span> · 线性对比零点 <span class="mono">λ_L = ${sc.lambdaL.slice(0, 22)}…</span></div>
-      <div style="margin-top:4px;">当前节点缩放差值 <span class="mono">ΔJ / (2z²)² = ${k.atCrossing ? "0" : scaledDelta.toExponential(6)}</span>。放大图纵轴采用带符号幂次压缩以同时呈现 两侧校验点与外围趋势。</div>
+      <div>${t("当前场景：", "Scenario · ")}<span class="mono">pair, z = ${currentZ}</span> · ${t("真实分量：", "True components · ")}<span class="mono">(−${currentZ}, 1), (+${currentZ}, 1), (10, −λ·${(2 * currentZ * currentZ).toFixed(4)})</span></div>
+      <div style="margin-top:4px;">${t("高精度交叉点", "Crossing")} <span class="mono">λ_c = ${sc.lambdaC.slice(0, 22)}…</span> · ${t("线性对比零点", "Linear contrast zero")} <span class="mono">λ_L = ${sc.lambdaL.slice(0, 22)}…</span></div>
+      <div style="margin-top:4px;">${t("当前节点缩放差值", "Scaled difference")} <span class="mono">ΔJ / (2z²)² = ${k.atCrossing ? "0" : scaledDelta.toExponential(6)}</span>${t("。放大图纵轴采用带符号幂次压缩以同时呈现两侧校验点与外围趋势。", ". The detail plot uses a signed power transform to show both the nearest samples and the wider trend.")}</div>
     `;
   }
 
@@ -413,7 +414,7 @@ export function mountChapter1(container: HTMLElement, data: BranchSweepData): vo
     render();
     btnPlay.classList.add("playing");
     btnPlay.setAttribute("aria-pressed", "true");
-    btnPlay.textContent = "⏹ 停止演示";
+    btnPlay.textContent = t("⏹ 停止演示", "⏹ Stop");
     let pauseTicks = 0;
     sweepTimer = window.setInterval(() => {
       if (currentKnotIdx === sc.crossingKnotIndex && pauseTicks < 2) {
@@ -430,5 +431,10 @@ export function mountChapter1(container: HTMLElement, data: BranchSweepData): vo
     }, 360);
   });
 
-  setZ(0.3);
+  setZ(state?.z ?? 0.3);
+  if (state) jumpTo(state.index);
+  return () => {
+    stopSweep();
+    return { z: currentZ, index: currentKnotIdx };
+  };
 }

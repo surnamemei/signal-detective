@@ -1,5 +1,5 @@
 :root {
-  --bg: #f8fafc;
+  --bg: #eff4f8;
   --surface: #ffffff;
   --surface-alt: #f1f5f9;
   --border: #e2e8f0;
@@ -28,7 +28,7 @@ html, body {
   margin: 0;
   padding: 0;
   max-width: 100%;
-  overflow-x: clip;
+  overflow-wrap: anywhere;
   font-family: var(--sans);
   background: var(--bg);
   color: var(--text);
@@ -37,16 +37,38 @@ html, body {
 }
 
 .container { max-width: 1120px; width: 100%; margin: 0 auto; padding: 20px 16px 56px; }
-header.hero { padding: 8px 0 20px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
-.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--rule-s); margin-bottom: 6px; }
-h1 { margin: 0 0 8px; font-size: clamp(22px, 4.5vw, 34px); line-height: 1.2; letter-spacing: -0.02em; }
-.subtitle { margin: 0; color: var(--muted); max-width: 780px; font-size: 14.5px; }
-.chapter-nav { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
-.chapter-nav a {
-  text-decoration: none; font-size: 13px; font-weight: 600; color: var(--text);
-  background: var(--surface); border: 1px solid var(--border); padding: 6px 12px; border-radius: 999px;
+header.hero {
+  position: relative; isolation: isolate; overflow: hidden; border-radius: 18px;
+  margin-bottom: 20px; color: white; padding: 22px 32px 0;
+  background: radial-gradient(ellipse at 86% 65%, #11495a, transparent 55%), #0b1c33;
 }
-.chapter-nav a:hover { border-color: var(--text); background: var(--surface-alt); }
+.mast, .chapter-nav, .hero-copy { position: relative; z-index: 1; }
+.mast { display: flex; align-items: center; justify-content: space-between; }
+.mast span { font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: #83eee0; }
+.mast b { margin: 0 6px; opacity: .55; }
+#locale { cursor: pointer; font: 600 13px var(--sans); border: 1px solid #8db2c4; border-radius: 20px;
+  background: #10283e; color: white; padding: 6px 15px; }
+#locale:hover { background: #255167; }
+.hero-copy { width: 57%; padding: 14px 0 26px; }
+h1 { font-size: clamp(32px, 5vw, 58px); letter-spacing: -.045em; line-height: 1.08; margin: 0; }
+.hero-copy p { margin: 10px 0 0; color: #cee1f3; font-size: 17px; max-width: 480px; text-wrap: balance; }
+.waves { width: 48%; position: absolute; right: -2%; top: 49%; transform: translateY(-50%); }
+.waves svg { width: 100%; display: block; }
+.chapter-nav { display: flex; flex-wrap: wrap; gap: 4px 26px; border-top: 1px solid #ffffff30; padding: 13px 0; }
+.chapter-nav a { text-decoration: none; font-weight: 600; font-size: 14px; color: #dbedff; }
+.chapter-nav a:last-child { margin-left: auto; color: #83eee0; }
+.chapter-nav a:hover { text-decoration: underline; }
+@media (max-width: 740px) {
+  header.hero { padding: 14px 16px 0; }
+  .hero-copy { width: 100%; padding: 14px 0; }
+  .hero-copy p { font-size: 14px; }
+  .waves { opacity: .16; top: 46%; width: 78%; }
+  .mast span { font-size: 10px; letter-spacing: .04em; }
+  .chapter-nav { gap: 6px 12px; }
+  .chapter-nav a { font-size: 12px; }
+  .chapter-nav a:last-child { margin-left: 0; }
+  #locale { font-size: 12px; padding: 6px 10px; }
+}
 
 section.chapter {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
@@ -54,8 +76,8 @@ section.chapter {
   min-width: 0;
 }
 .chapter-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
-.chapter-tag { font-size: 12px; font-weight: 700; color: var(--subtle); text-transform: uppercase; letter-spacing: 0.06em; }
-h2 { margin: 4px 0 6px; font-size: clamp(19px, 3.5vw, 22px); letter-spacing: -0.01em; }
+.chapter-tag { font-size: 11px; font-family: var(--mono); font-weight: 700; color: var(--rule-s); text-transform: uppercase; letter-spacing: 0.06em; }
+h2 { margin: 4px 0 6px; font-size: clamp(21px, 3.5vw, 27px); letter-spacing: -0.01em; }
 .lead { margin: 0; color: var(--muted); font-size: 14px; max-width: 760px; }
 
 .controls-bar {
@@ -78,8 +100,8 @@ button.pill.active { background: var(--text); color: #ffffff; border-color: var(
 button.pill.preset-a.active { background: var(--branch-a); border-color: var(--branch-a); }
 button.pill.preset-tie.active { background: var(--tie); border-color: var(--tie); }
 button.pill.preset-b.active { background: var(--branch-b); border-color: var(--branch-b); }
-button.pill.play-btn { background: #ecfdf5; border-color: #a7f3d0; color: var(--rule-s); }
-button.pill.play-btn.playing { background: var(--rule-s); border-color: var(--rule-s); color: #ffffff; }
+button.pill.play-btn { background: var(--rule-s); border-color: var(--rule-s); color: white; }
+button.pill.play-btn.playing { background: var(--text); border-color: var(--rule-s); color: #ffffff; }
 
 .slider-wrap {
   display: flex;
@@ -94,7 +116,7 @@ button.pill.play-btn.playing { background: var(--rule-s); border-color: var(--ru
   min-width: 0;
   width: 100%;
   accent-color: var(--text);
-  height: 6px;
+  height: 22px;
   cursor: pointer;
 }
 .lam-readout-box {
@@ -127,7 +149,7 @@ button.pill.play-btn.playing { background: var(--rule-s); border-color: var(--ru
 }
 @media (max-width: 480px) {
   .container { padding: 14px 10px 44px; }
-  button.pill { font-size: 12px; padding: 5px 8px; }
+  button.pill { font-size: 12px; padding: 8px 9px; }
 }
 
 .panel { border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: var(--surface); min-width: 0; overflow: hidden; }
@@ -188,5 +210,15 @@ footer a:hover { text-decoration: underline; }
 @media (max-width: 520px) {
   .panel svg.chart text { font-size: 14px; }
   .panel { padding: 8px; }
-  .hero { padding-bottom: 12px; }
+  .controls-bar { padding: 10px; }
+  button.pill { white-space: normal; }
+
 }
+section { scroll-margin-top: 16px; }
+.axis-note { border-left: 2px solid #9eb6ce; padding-left: 10px; }
+.panel-title { font-size: 14px; }
+.panel .zoom-button { color: var(--rule-s); background: transparent; border-color: transparent; }
+.panel .zoom-button::before { content: "⤢ "; }
+button.pill.play-btn:hover { background: #125956; }
+.metric-val { font-variant-numeric: tabular-nums; }
+.callout strong { font-size: 15px; }
