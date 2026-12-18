@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Signal Detective Manifest v1",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "exporterVersion",
+    "generatedAtUtc",
+    "reproducibility",
+    "attribution",
+    "upstreams",
+    "inputs",
+    "outputs"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "exporterVersion": { "type": "string", "minLength": 1 },
+    "generatedAtUtc": { "type": ["string", "null"] },
+    "reproducibility": {
+      "type": "object",
+      "required": ["lineEnding", "statisticalJsonExact", "numericalTolerances", "environment"],
+      "properties": {
+        "lineEnding": { "const": "LF" },
+        "statisticalJsonExact": { "type": "boolean" },
+        "numericalTolerances": {
+          "type": "object",
+          "required": ["deltaRssAbs", "outerNodeAbs", "rssReconstructionRel"],
+          "properties": {
+            "deltaRssAbs": { "type": "number" },
+            "outerNodeAbs": { "type": "number" },
+            "rssReconstructionRel": { "type": "number" }
+          }
+        },
+        "environment": {
+          "type": ["object", "null"],
+          "properties": {
+            "python": { "type": "string" },
+            "numpy": { "type": "string" },
+            "scipy": { "type": "string" },
+            "mpmath": { "type": "string" },
+            "platform": { "type": "string" }
+          }
+        }
+      }
+    },
+    "attribution": {
+      "type": "object",
+      "required": ["author", "orcid", "codeLicense", "dataLicense", "adaptationNote"],
+      "properties": {
+        "author": { "type": "string" },
+        "orcid": { "type": "string" },
+        "codeLicense": { "type": "string" },
+        "dataLicense": { "type": "string" },
+        "adaptationNote": { "type": "string" }
+      }
+    },
+    "upstreams": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["name", "tag", "commit", "url"],
+        "properties": {
+          "name": { "type": "string" },
+          "tag": { "type": "string" },
+          "commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+          "url": { "type": "string" }
+        }
+      }
+    },
+    "inputs": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["repo", "path", "sha256"],
+        "properties": {
+          "repo": { "type": "string" },
+          "path": { "type": "string" },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["file", "sha256"],
+        "properties": {
+          "file": { "type": "string" },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+        }
+      }
+    }
+  }
+}

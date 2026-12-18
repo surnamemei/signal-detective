@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Signal Detective Fresh Operating v1",
+  "type": "object",
+  "required": ["schemaVersion", "study", "curves", "matched", "comparisons"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "study": { "const": "fresh" },
+    "curves": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["group", "rule", "alpha", "n", "pCorrect", "pWrong", "pAbstain"],
+        "properties": {
+          "group": { "enum": ["all", "nu=0.005", "nu=0.5", "nu=1.0"] },
+          "rule": { "enum": ["S", "I", "C", "L"] },
+          "alpha": { "type": "number", "exclusiveMinimum": 0 },
+          "n": { "type": "integer", "minimum": 1 },
+          "pCorrect": { "type": "number", "minimum": 0, "maximum": 1 },
+          "pWrong": { "type": "number", "minimum": 0, "maximum": 1 },
+          "pAbstain": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    },
+    "matched": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["group", "budget", "n", "pCorrectByRule"],
+        "properties": {
+          "group": { "enum": ["all", "nu=0.005", "nu=0.5", "nu=1.0"] },
+          "budget": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+          "n": { "type": "integer", "minimum": 1 },
+          "pCorrectByRule": {
+            "type": "object",
+            "required": ["S", "I", "C"],
+            "properties": {
+              "S": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+              "I": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+              "C": { "type": ["number", "null"], "minimum": 0, "maximum": 1 }
+            }
+          }
+        }
+      }
+    },
+    "comparisons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["group", "budget", "ruleA", "ruleB", "difference", "ciLow", "ciHigh", "bootstrapAttainable", "bootstrapTotal"],
+        "properties": {
+          "group": { "enum": ["all", "nu=0.005", "nu=0.5", "nu=1.0"] },
+          "budget": { "type": "number" },
+          "ruleA": { "enum": ["S", "I", "C", "L"] },
+          "ruleB": { "enum": ["S", "I", "C", "L"] },
+          "difference": { "type": ["number", "null"] },
+          "ciLow": { "type": ["number", "null"] },
+          "ciHigh": { "type": ["number", "null"] },
+          "bootstrapAttainable": { "type": "integer", "minimum": 0 },
+          "bootstrapTotal": { "type": "integer", "minimum": 1 }
+        }
+      }
+    }
+  }
+}

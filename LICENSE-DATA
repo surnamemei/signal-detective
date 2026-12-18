@@ -1,0 +1,11 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Exported datasets (`data/*.v1.json`), figures, and documentation in this repository
+are licensed under the Creative Commons Attribution 4.0 International License.
+
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Upstream attribution:
+- Jinghang Mei (https://orcid.org/0009-0007-2901-3285)
+- positive-spectral-cluster-exchange v2.0.1 (commit 3d0f42acc053d574a06f18cf2d3845745d2269f1)
+- regime-adaptive-spectral-decisions v1.0.0 (commit f526fe3d1d4c19db0c3d3adc55283fe220d50383)

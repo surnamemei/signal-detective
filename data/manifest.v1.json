@@ -1,0 +1,103 @@
+{
+  "schemaVersion": 1,
+  "exporterVersion": "1.2.0",
+  "generatedAtUtc": null,
+  "reproducibility": {
+    "lineEnding": "LF",
+    "statisticalJsonExact": true,
+    "numericalTolerances": {
+      "deltaRssAbs": 1e-12,
+      "outerNodeAbs": 0.0001,
+      "rssReconstructionRel": 1e-10
+    },
+    "environment": {
+      "python": "3.11.2",
+      "numpy": "2.1.3",
+      "scipy": "1.15.2",
+      "mpmath": "1.3.0",
+      "platform": "Linux-6.12.105+-x86_64-with-glibc2.36"
+    }
+  },
+  "attribution": {
+    "author": "Jinghang Mei",
+    "orcid": "https://orcid.org/0009-0007-2901-3285",
+    "codeLicense": "MIT",
+    "dataLicense": "CC BY 4.0",
+    "adaptationNote": "Deterministic branch-sweep knots and fresh-study operating summaries exported from pinned upstream releases. Statistical JSON files are byte-identical under LF; floating-point branch-sweep knots are numerically reproducible within documented tolerances across BLAS/OS environments."
+  },
+  "upstreams": [
+    {
+      "name": "positive-spectral-cluster-exchange",
+      "tag": "v2.0.1",
+      "commit": "3d0f42acc053d574a06f18cf2d3845745d2269f1",
+      "url": "https://github.com/surnamemei/positive-spectral-cluster-exchange/tree/v2.0.1"
+    },
+    {
+      "name": "regime-adaptive-spectral-decisions",
+      "tag": "v1.0.0",
+      "commit": "f526fe3d1d4c19db0c3d3adc55283fe220d50383",
+      "url": "https://github.com/surnamemei/regime-adaptive-spectral-decisions/tree/v1.0.0"
+    }
+  ],
+  "inputs": [
+    {
+      "repo": "positive-spectral-cluster-exchange",
+      "path": "CITATION.cff",
+      "sha256": "2e321f54c4c24e81d73e4255c3de3f517b22f124439892bf574945a3da7066c2"
+    },
+    {
+      "repo": "regime-adaptive-spectral-decisions",
+      "path": "CITATION.cff",
+      "sha256": "0b6eb23f1acd1b698e9325da5788dc52fc2cadda3281029eabd30d476ce3d4f5"
+    },
+    {
+      "repo": "regime-adaptive-spectral-decisions",
+      "path": "noise_stochastic_transfer/targeted_validation/results/roots.json",
+      "sha256": "a3670ff3c1bca0778251cbec7f1af4f5f437221eeaab8b0ee87ca2518693c3de"
+    },
+    {
+      "repo": "regime-adaptive-spectral-decisions",
+      "path": "noise_stochastic_transfer/targeted_validation/results/fresh_cells.csv",
+      "sha256": "33f2205186132eeabe9eb9ba6871ff89396d2a80ea7458b1cbae0e03dd432cfb"
+    },
+    {
+      "repo": "regime-adaptive-spectral-decisions",
+      "path": "noise_stochastic_transfer/targeted_validation/results/fresh_curves.csv",
+      "sha256": "fff76e09e73a63e84ebfa39f972c6f46a9f3513aeaa6bb4857c8b1adf845cc02"
+    },
+    {
+      "repo": "regime-adaptive-spectral-decisions",
+      "path": "noise_stochastic_transfer/targeted_validation/results/fresh_matched.csv",
+      "sha256": "edac893e82a4c16a9a1d97720de1b6f828a4feeb63961ffce3871a2ead53e457"
+    },
+    {
+      "repo": "regime-adaptive-spectral-decisions",
+      "path": "noise_stochastic_transfer/targeted_validation/results/fresh_matched_cost.csv",
+      "sha256": "1a8df23894a079ed2b7fc1cd44161efdb0fcad3535c142f223ddbc535d376aab"
+    },
+    {
+      "repo": "regime-adaptive-spectral-decisions",
+      "path": "noise_stochastic_transfer/targeted_validation/code/backend.py",
+      "sha256": "b639c122c2f724f6d9855d4e9096038dadaee19800597c8cc169a89e6c7ac6ad"
+    },
+    {
+      "repo": "regime-adaptive-spectral-decisions",
+      "path": "noise_stochastic_transfer/targeted_validation/code/high_precision.py",
+      "sha256": "6e6e53a8c5bb3cf9573efc5889a44bda30cfabc55f631e18c71af3c7c3a95bad"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "branch-sweep.v1.json",
+      "sha256": "df7bd3d30569cd0157226865794c917688169fe58e7e202eaa3340c4fc7a2c55"
+    },
+    {
+      "file": "fresh-cells.v1.json",
+      "sha256": "edf8da9e1cbf71749a1bd26c265e39d59653838356dd4b598a0795053d5c713a"
+    },
+    {
+      "file": "fresh-operating.v1.json",
+      "sha256": "ee075c1e5d79013ab5ec21117d9a606a551b8173b00f2b1cacd8d7065d98a858"
+    }
+  ]
+}
