@@ -417,6 +417,7 @@ export function mountChapter1(container: HTMLElement, data: BranchSweepData, sta
     btnPlay.textContent = t("⏹ 停止演示", "⏹ Stop");
     let pauseTicks = 0;
     sweepTimer = window.setInterval(() => {
+      if (document.querySelector("#tour[open]")) return;
       if (currentKnotIdx === sc.crossingKnotIndex && pauseTicks < 2) {
         pauseTicks += 1;
         return;

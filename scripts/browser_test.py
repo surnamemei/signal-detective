@@ -47,6 +47,27 @@ with sync_playwright() as pw:
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         key = cell.get_attribute("data-cell")
         position = page.input_value("#lam-slider")
+        page.clock.install()
+        page.click("#tour-start")
+        page.click("#tour-toggle")
+        page.clock.fast_forward(6000)
+        assert page.inner_text("#tour progress + section h2") == ("三个频率，只能拟合两个" if lang == "zh" else "Three tones, two slots")
+        page.keyboard.press("ArrowRight")
+        assert page.locator("#tour progress").evaluate("el => el.value") == 2
+        page.click("#tour-prev")
+        page.click("#tour-toggle")
+        for expected in ("0.00e+0", "12.47", "42.56%", "34.64%", "46.09%"):
+            page.clock.fast_forward(5000)
+            assert expected in page.inner_text("#tour section"), page.inner_text("#tour section")
+            assert page.locator("#tour").evaluate("el => el.scrollWidth <= el.clientWidth")
+        page.clock.fast_forward(5000)
+        assert page.inner_text("#tour-toggle") == ("重播" if lang == "zh" else "Replay")
+        page.click("#tour-toggle")
+        assert page.locator("#tour progress").evaluate("el => el.value") == 1
+        page.keyboard.press("Escape")
+        assert not page.is_visible("#tour")
+        assert page.input_value("#lam-slider") == position
+        assert page.locator(".cell-btn.selected").get_attribute("data-cell") == key
         page.click("#locale")
         assert not page.locator("html").get_attribute("lang").startswith(lang)
         assert page.input_value("#lam-slider") == position

@@ -2,9 +2,11 @@
 
 [Open in English](https://surnamemei.github.io/signal-detective/?lang=en) · [中文演示](https://surnamemei.github.io/signal-detective/?lang=zh)
 
-Interactive V1.2 lab for *Signals, Computed* demonstrating deterministic branch exchange in deficient-order spectral fits (Chapter 1) and selective abstention across noise regimes (Chapter 2).
+Interactive V1.3 lab for *Signals, Computed* demonstrating deterministic branch exchange in deficient-order spectral fits (Chapter 1) and selective abstention across noise regimes (Chapter 2).
 
-**Try it in 30 seconds.** In Chapter 1 click **Play crossing** to see a two-component fit switch branches while all three frequencies stay fixed. In Chapter 2 select weak noise (ν = 0.005) and move from a 2% to a 5% error budget. Watch how the paired interval changes the conclusion.
+**Take the 30-second tour** from the header. Six scenes replay the exported data. Pause or use the arrow keys to step through them. Escape returns to your settings. The last scene asks whether the two rules differ across trials. Abstention is a separate decision on a single trial.
+
+**Explore the same cases.** In Chapter 1 click **Play crossing** to see a two-component fit switch branches while all three frequencies stay fixed. In Chapter 2 select weak noise (ν = 0.005) and move from a 2% to a 5% error budget. Watch how the paired interval changes the conclusion.
 
 The lab replays precomputed samples under a controlled signal model. The local plot spaces knots equally and compresses vertical magnitudes. Its slopes have no quantitative meaning.
 

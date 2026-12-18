@@ -1,3 +1,4 @@
+import { mountTour } from "./tour";
 import { switchLocale, t } from "./locale";
 import "./styles.css";
 import branchDataJson from "../data/branch-sweep.v1.json";
@@ -33,12 +34,13 @@ function render(first?: Parameters<typeof mountChapter1>[2], second?: Parameters
   app.innerHTML = `
   <div class="container">
     <header class="hero">
-      <div class="mast"><span>Signals, Computed <b>/</b> V1.2</span>
+      <div class="mast"><span>Signals, Computed <b>/</b> V1.3</span>
         <button id="locale" lang="${t("en","zh-CN")}">${t("English","中文")}</button>
       </div>
       <div class="hero-copy">
         <h1>Signal Detective</h1>
         <p>${t("三个频率，只能拟合两个。你会相信哪一个结果？","Fit two tones to a three-tone signal. Which result can you trust?")}</p>
+        <button id="tour-start" aria-haspopup="dialog">▶　${t("30 秒看懂实验","Take the 30-second tour")}</button>
       </div>
       <div class="waves">${waveArt()}</div>
       <nav class="chapter-nav">
@@ -68,6 +70,7 @@ function render(first?: Parameters<typeof mountChapter1>[2], second?: Parameters
 
   const snapshot1 = mountChapter1(app.querySelector<HTMLElement>("#ch1")!, branchData, first);
   const snapshot2 = mountChapter2(app.querySelector<HTMLElement>("#ch2")!, operData, cellsData, second);
+  mountTour(app, branchData, operData);
 
   const zoom = document.createElement("dialog");
   zoom.className = "chart-zoom";

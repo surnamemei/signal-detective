@@ -222,3 +222,38 @@ section { scroll-margin-top: 16px; }
 button.pill.play-btn:hover { background: #125956; }
 .metric-val { font-variant-numeric: tabular-nums; }
 .callout strong { font-size: 15px; }
+
+#tour-start, #tour button {
+  cursor: pointer; border: 1px solid #44617a; border-radius: 9px;
+  background: #18334b; color: white; font: 600 14px var(--sans); padding: 10px 14px;
+}
+#tour-start, #tour #tour-toggle { background: #68edda; color: #08263a; border-color: transparent; }
+#tour-start { margin-top: 18px; }
+#tour-start:hover, #tour button:enabled:hover { filter: brightness(1.12); }
+#tour button:disabled { opacity: .5; cursor: default; }
+#tour { background: #0b2339; color: white; border: 0; border-radius: 18px;
+  width: min(540px, 96vw); padding: clamp(14px, 4vw, 26px); max-height: 94dvh; }
+#tour::backdrop { background: #06172bba; }
+.tour-row { display: flex; align-items: center; justify-content: space-between; font-size: 14px; }
+.tour-row b { color: #68edda; font-family: var(--mono); }
+#tour progress { width: 100%; height: 6px; accent-color: #68edda; margin: 14px 0; }
+#tour p { margin: 8px 0 16px; color: #dceaf7; min-height: 4.5em; line-height: 1.5; }
+.tour-plot { padding: 16px; border-radius: 12px; background: white; color: var(--muted);
+  font-size: 14px; line-height: 1.5; min-height: 242px; margin-bottom: 18px; }
+.tour-plot code { color: var(--text); font: 600 13px/1.7 var(--mono); }
+.tour-axis { position: relative; margin: 75px 0 40px; border-top: 2px solid #cbd5e1; }
+.tour-dot { position: absolute; bottom: 17px; transform: translateX(-50%); white-space: nowrap;
+  padding: 4px 6px; border-radius: 6px; background: var(--bg); font-weight: bold; }
+.tour-dot::after { content: ""; position: absolute; left: 50%; bottom: -22px; transform: translateX(-50%);
+  background: white; width: 10px; height: 10px; border: 2px solid var(--ink); border-radius: 50%; }
+.tour-dot[data-lit=true] { background: var(--ink); color: white; }
+.tour-dot[data-lit=true]::after { background: var(--ink); box-shadow: 0 0 0 5px #cbd5e199; }
+.tour-bar { margin: 12px 0; color: var(--text); text-align: right; }
+.tour-bar b { float: left; }
+.tour-bar div { height: 9px; background: var(--bg); border-radius: 6px; margin-top: 4px; }
+@media(max-width: 420px) {
+  #tour button { padding: 10px; font-size: 13px; }
+  #tour p { font-size: 14px; min-height: 6em; }
+  .tour-plot { padding: 12px; font-size: 12px; min-height: 220px; }
+  .tour-plot code { font-size: 11px; }
+}

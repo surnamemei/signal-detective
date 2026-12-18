@@ -11,7 +11,7 @@ function fmtPp(v: number | null): string {
 
 type CiVerdict = "s_clearly_higher" | "s_clearly_lower" | "uncertain" | "unavailable";
 
-function classifyComparison(cmp: MatchedComparison | undefined): CiVerdict {
+export function classifyComparison(cmp: MatchedComparison | undefined): CiVerdict {
   if (!cmp || cmp.difference === null || cmp.ciLow === null || cmp.ciHigh === null) {
     return "unavailable";
   }
